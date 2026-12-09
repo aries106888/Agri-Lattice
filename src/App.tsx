@@ -126,8 +126,9 @@ export default function App() {
               <span className="eyebrow">Live field twin</span>
               <h2>Block A, seen plant by plant.</h2>
               <p>
-                Cameras and soil probes stream into one place. Hover the twin to
-                inspect a detection, or run a scan to re-classify the canopy.
+                Cameras and soil probes stream into one place. Click any plant to
+                orbit it, scroll through the rows, or run a scan to re-classify the
+                canopy.
               </p>
             </div>
             <div className="node-status">
@@ -148,7 +149,7 @@ export default function App() {
               <div className="twin__head">
                 <div>
                   <span className="eyebrow">Digital twin</span>
-                  <h3>Plant T-0128 · Maize</h3>
+                  <h3>Plot A · 12 plants mapped</h3>
                 </div>
                 <div className="twin__badges">
                   <span className="chip chip--lime"><i className="pulse-dot" /> object locked</span>
@@ -163,10 +164,11 @@ export default function App() {
                   onSelect={setSelected}
                   motion={reading.motion}
                 />
-                <span className="hud hud--tl">OBJ T-0128 · pinned</span>
+                <span className="hud hud--tl">COVERAGE · 12/12 plants</span>
                 <span className="hud hud--tr">
                   {reading.motion.toFixed(2)} g · {reading.temp.toFixed(1)}°C
                 </span>
+                <span className="hud hud--bc">click a plant · scroll to see between rows</span>
                 <div className="legend">
                   <span><i className="dot is-red" /> fungal</span>
                   <span><i className="dot is-amber" /> pest</span>
@@ -181,7 +183,7 @@ export default function App() {
               <div className="twin__stats">
                 <div><span>Canopy health</span><strong>{reading.health.toFixed(0)}<em>/100</em></strong></div>
                 <div><span>Growth stage</span><strong>V7<em> vegetative</em></strong></div>
-                <div><span>Leaves tracked</span><strong>8<em> of 8</em></strong></div>
+                <div><span>Plants mapped</span><strong>12<em> of 12</em></strong></div>
                 <div><span>Scans today</span><strong>{scans}<em> passes</em></strong></div>
               </div>
             </div>
