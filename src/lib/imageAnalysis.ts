@@ -215,15 +215,21 @@ export function scoreEntry(entry: KnowledgeEntry, f: ImageFeatures): number {
   const profile = SIGNATURES[entry.id];
   if (!profile) return 50;
 
+  // Compare against leaf pixels, not the whole frame: soil and shadows skew
+  // absolute percentages and used to make pests look like spot diseases.
+  const plant = Math.max(1, f.green + f.yellow + f.brown + f.white);
+  const brown = (f.brown / plant) * 100;
+  const yellow = (f.yellow / plant) * 100;
+  const white = (f.white / plant) * 100;
+
   const distance =
-    Math.abs(f.brown - profile.brown) * 1.15 +
-    Math.abs(f.yellow - profile.yellow) * 0.9 +
-    Math.abs(f.white - profile.white) * 1.2 +
-    Math.abs(f.dark - profile.dark) * 0.25 +
-    Math.abs(Math.min(f.lesions, 16) - profile.lesions) * 2.2;
+    Math.abs(brown - profile.brown) * 1.1 +
+    Math.abs(yellow - profile.yellow) * 0.8 +
+    Math.abs(white - profile.white) * 1.0 +
+    Math.abs(Math.min(f.lesions, 16) - profile.lesions) * 2.4;
 
   let score = 95 - distance * 0.55;
   if (f.quality < 45) score -= 6;
   if (f.plantCover < 15) score -= 4;
-  return Math.round(clamp(score, 28, 97));
+  return Math.round(clamp(score, 28, 85));
 }
