@@ -1,0 +1,18 @@
+{
+  "name": "Agri/Lattice — Farm Intelligence",
+  "short_name": "Agri/Lattice",
+  "description": "Offline-capable crop scanning, soil chemistry, motion alerts and a prevention ledger for smallholder fields.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080c07",
+  "theme_color": "#080c07",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

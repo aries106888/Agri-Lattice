@@ -304,7 +304,7 @@ export default function FieldLens({
           const preds = await Promise.race([
             classifyWithModel(target, setModelProgress),
             new Promise<never>((_, reject) =>
-              window.setTimeout(() => reject(new Error("Model load timed out")), 30000)
+              window.setTimeout(() => reject(new Error("Model load timed out")), 60000)
             ),
           ]);
           if (id !== runId.current) return;

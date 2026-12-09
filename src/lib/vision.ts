@@ -57,6 +57,7 @@ export function prettyLabel(label: string): string {
 const MAP: Array<[RegExp, string]> = [
   [/early[_ ]blight/i, "early-blight"],
   [/late[_ ]blight/i, "late-blight"],
+  [/gray[_ ]leaf[_ ]spot|cercospora/i, "gray-leaf-spot"],
   [/northern[_ ]leaf[_ ]blight|leaf[_ ]blight/i, "leaf-blight"],
   [/septoria/i, "septoria"],
   [/leaf[_ ]mold/i, "leaf-mold"],

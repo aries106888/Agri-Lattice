@@ -363,6 +363,24 @@ export const LIBRARY: KnowledgeEntry[] = [
     ],
     treatment: "No cure — rogue infected plants and protect the rest with vector control.",
   },
+  {
+    id: "gray-leaf-spot",
+    name: "Gray Leaf Spot",
+    latin: "Cercospora zeae-maydis",
+    type: "Fungal",
+    crops: ["Maize"],
+    severity: "High",
+    symptoms:
+      "Long rectangular grey-tan lesions running between the veins; they merge and blight the canopy.",
+    spread: "Wind-blown spores from maize residue, favoured by humid nights and dense stands.",
+    prevention: [
+      "Rotate maize with a non-host for one or two seasons.",
+      "Plant resistant hybrids where available.",
+      "Bury or graze residue that shelters the fungus.",
+      "Avoid dense stands and late planting.",
+    ],
+    treatment: "Apply a labelled strobilurin or triazole at first lesions where pressure is high.",
+  },
 ];
 
 export function searchKnowledge(query: string): KnowledgeEntry[] {
@@ -412,4 +430,5 @@ export const SIGNATURES: Record<
   "spider-mites": { brown: 8, yellow: 16, white: 2, dark: 7, lesions: 1 },
   "mosaic-virus": { brown: 4, yellow: 20, white: 2, dark: 8, lesions: 0 },
   healthy: { brown: 2, yellow: 3, white: 1, dark: 8, lesions: 0 },
+  "gray-leaf-spot": { brown: 18, yellow: 6, white: 5, dark: 8, lesions: 6 },
 };
